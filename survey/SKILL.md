@@ -81,7 +81,7 @@ Phase 1 问题界定
 ## 文件结构
 
 ```
-~/.claude/skills/survey/
+${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/
 ├── SKILL.md                       # 本文件：索引 + 硬 invariants + Read gate
 ├── phases/
 │   ├── 01-question-framing.md     # Phase 1 + 1.5 Brief

@@ -6,7 +6,7 @@
 
 ## Layer A：URL Health Check
 
-工具：`~/.claude/skills/survey/check-citations.sh`（详见下方脚本 spec）
+工具：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/check-citations.sh`（详见下方脚本 spec）
 
 ## Layer B：Claim-Support Verification（抽样）
 
@@ -40,7 +40,7 @@
 
 ## `check-citations.sh` 脚本 spec
 
-位置：`~/.claude/skills/survey/check-citations.sh`
+位置：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/check-citations.sh`
 输入：`<report-path>` 报告 markdown 文件
 输出：`<report-path>.citation-health.json`（同目录）+ stdout 简报
 

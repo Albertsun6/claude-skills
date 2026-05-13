@@ -1,6 +1,6 @@
 # Phase 1 + Phase 1.5：问题界定 + Research Brief
 
-> **前提**：进入 Phase 1.5 前必须 Read `~/.claude/skills/survey/prompts/brief-template.txt`（见 SKILL.md §Prompt Template Read Gate）。
+> **前提**：进入 Phase 1.5 前必须 Read `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/prompts/brief-template.txt`（见 SKILL.md §Prompt Template Read Gate）。
 
 ## Phase 1：问题界定（防止确认偏差，先于搜索）
 
@@ -19,7 +19,7 @@
 
 > **原则**：Phase 1 后产出一份冷冻 Brief，作为 north star。Phase 2 三 agent、Phase 2.5 反射 gate、Phase 5 综合、Phase 6 终审全部对照 Brief 验收——消除"三 agent 各跑歪不在同一靶子上"的最大失败模式。
 
-**Brief 模板路径**：`~/.claude/skills/survey/prompts/brief-template.txt`
+**Brief 模板路径**：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/prompts/brief-template.txt`
 
 进入 Phase 1.5 时**必须 Read 模板**（见 SKILL.md §Prompt Template Read Gate），按当前研究填字段，内存中持有作为 north star；Phase 2 给 Agent A/B/X 的 prompt prefix 强制注入 Brief 全文；Phase 6 终审 prompt 也注入作为对照标准。
 

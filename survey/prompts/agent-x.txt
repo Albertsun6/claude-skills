@@ -29,5 +29,5 @@
 要求：
 - 最少 5 个 source，最少 1 个近 12 个月的源（按 currentDate 算）
 - Source 标签：primary / secondary / official / blog / paper
-- Quality 评分依据：见 `~/.claude/skills/survey/references/source-quality.md`
+- Quality 评分依据：见 `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/references/source-quality.md`
 - Source 备注：是否 Claude 训练数据后出现 / 非 Anthropic 生态 / 小众成熟方案

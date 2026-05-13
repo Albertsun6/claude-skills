@@ -109,12 +109,12 @@ Phase 2 结束后启动综合 Agent，读取 A+B+X（默认）或 A+B+C（cursor
 
 **执行**：
 
-1. **主脚本**：`bash ~/.claude/skills/survey/generate-audio.sh <report-path.md>`
+1. **主脚本**：`bash ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/generate-audio.sh <report-path.md>`
    - 输出 `<report-path.md>.audio.aiff`
    - 跨平台检测（uname + command -v say）；非 macOS 直接 skipped
    - 默认不指定 voice（系统默认）+ rate 170 WPM；env var `SURVEY_AUDIO_VOICE` / `SURVEY_AUDIO_RATE` 可 override
 
-2. **可选 fallback**：`bash ~/.claude/skills/survey/generate-audio-openai.sh <report-path.md>`
+2. **可选 fallback**：`bash ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/generate-audio-openai.sh <report-path.md>`
    - 仅当 `OPENAI_API_KEY` 环境变量存在时启用
    - 主 agent 调度逻辑：先试 generate-audio.sh；非 macOS 且 `$OPENAI_API_KEY` 存在 → 试 generate-audio-openai.sh；都不成 → metadata 标 skipped
 

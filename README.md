@@ -18,7 +18,7 @@ More skills will be added here over time.
 
 ```bash
 git clone https://github.com/Albertsun6/claude-skills.git ~/code/claude-skills
-ln -s ~/code/claude-skills/survey ~/.claude/skills/survey
+ln -s ~/code/claude-skills/survey ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey
 ```
 
 To update later:
@@ -31,7 +31,7 @@ cd ~/code/claude-skills && git pull
 
 ```bash
 git clone https://github.com/Albertsun6/claude-skills.git /tmp/claude-skills
-cp -R /tmp/claude-skills/survey ~/.claude/skills/survey
+cp -R /tmp/claude-skills/survey ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey
 ```
 
 Then restart Claude Code (or open a new session) so it picks up the new skill.

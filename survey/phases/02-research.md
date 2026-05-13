@@ -22,7 +22,7 @@ Agent X（cursor-agent，异构 lens）— 替换原 Claude Agent C
   任务：4 类 Claude 易盲区针对性搜索
 ```
 
-**Agent X cursor-agent prompt 模板路径**：`~/.claude/skills/survey/prompts/agent-x.txt`
+**Agent X cursor-agent prompt 模板路径**：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/prompts/agent-x.txt`
 
 进入 Phase 2 时**必须 Read 模板**（见 SKILL.md §Prompt Template Read Gate），主 Claude 注入 Brief 全文作为 prefix → Write `/tmp/survey-prompt-<unix-ts>.txt` → 调 `run-cursor-agent.sh`。
 
@@ -99,7 +99,7 @@ Agent C（社区 + 经验）
 ## cursor-agent 调用方式
 
 **4 硬点**：
-1. **统一走脚本**：`~/.claude/skills/survey/run-cursor-agent.sh`，不内联 bash（避免变量展开 / ARG_MAX / 临时文件清理出错）
+1. **统一走脚本**：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/run-cursor-agent.sh`，不内联 bash（避免变量展开 / ARG_MAX / 临时文件清理出错）
 2. **prompt 必须用 Write 工具生成**到 `/tmp/survey-prompt-<unix-ts>.txt`，**禁用 heredoc / cat 内联**
 3. **timeout 指 Bash 工具的 timeout 参数 `300000`（300s）**——不是 macOS shell 里的 `timeout` 命令（macOS 默认没装；脚本探测 `gtimeout` 但不强制依赖，Bash 工具自己的 timeout 是唯一保护层）
 4. **exit code → 降级路径完整映射**：

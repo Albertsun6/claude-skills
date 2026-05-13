@@ -24,7 +24,7 @@ cursor-agent 终审是**独立 lens 的意见**，不是"权威修订指令"。�
 
 **输入**：Phase 5 完整报告 markdown
 
-**Round 1 prompt 模板路径**：`~/.claude/skills/survey/prompts/round1.txt`
+**Round 1 prompt 模板路径**：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/prompts/round1.txt`
 
 进入 Phase 6 Round 1 时**必须 Read 模板**（见 SKILL.md §Prompt Template Read Gate）。主 Claude 调度：Read → 注入 Brief + Source Quality 评分汇总（见 `../references/source-quality.md`）+ Phase 2.5 Reflection 结果（见 `../phases/03-reflection.md`）+ Phase 5.5 Citation Health（见 `../phases/05-citation.md`）→ Write `/tmp/...` → 调 `run-cursor-agent.sh`。
 
@@ -65,7 +65,7 @@ cursor-agent 终审是**独立 lens 的意见**，不是"权威修订指令"。�
 
 **主 Claude 拼装 rebuttal prompt**：把 Round 1 矩阵（仅非 accept 条目）+ 主 agent 论据 写入新 prompt 文件，调 cursor-agent。
 
-**Round 2 Rebuttal prompt 模板路径**：`~/.claude/skills/survey/prompts/round2-rebuttal.txt`
+**Round 2 Rebuttal prompt 模板路径**：`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/survey/prompts/round2-rebuttal.txt`
 
 进入 Round 2 时**必须 Read 模板**（见 SKILL.md §Prompt Template Read Gate）。
 
